@@ -4,7 +4,7 @@ A WordPress plugin that lets editors assign short, top-level redirect slugs to p
 
 ## How it works
 
-A **quick link** is a short, memorable path (e.g. `/testskolan`) that redirects visitors to an existing page regardless of where that page lives in the page hierarchy. The redirect is a `301 Permanent Redirect`.
+A **quick link** is a short, memorable path (e.g. `/link`) that redirects visitors to an existing page regardless of where that page lives in the page hierarchy. The redirect is a `301 Permanent Redirect`.
 
 - A new **Quick Link** column appears in the Pages list.
 - Editors set or clear the slug via the built-in **Quick Edit** panel.
