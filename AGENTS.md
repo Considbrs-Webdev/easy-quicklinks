@@ -46,9 +46,9 @@ Releases follow the shared `release` skill, with these project specifics:
 - Tag style is `X.Y.Z` without a `v` prefix. GitHub releases are used.
 - Development branch is `main`. The version is declared in `easy-quicklinks.php` (the `Version:` header and `EASY_QUICKLINKS_VERSION`) and in `package.json`. Keep them in sync. `package-lock.json` carries the same version, so bump it with `npm version <X.Y.Z> --no-git-tag-version`.
 - Regenerate `languages/easy-quicklinks.pot` with `npm run make-pot` and update the `Project-Id-Version` header in the `.po` file.
-- A `CHANGELOG.md` is kept from the next release onward (Keep a Changelog format, in English). Release 1.0.0 has no changelog entry.
+- `CHANGELOG.md` follows Keep a Changelog, in English. Add the entry in the release commit and use it verbatim as the GitHub release notes.
 - Releases are made from `main`: the release commit and the tag land on `main`. Do not create long-lived `release/*` branches.
-- TODO: the `Release 1.0.0` commit and tag exist only on `origin/release/1.0.0`. Bring that commit into `main` (or re-tag per the release skill) and add a retroactive 1.0.0 changelog entry and GitHub release notes.
+- The tag `1.0.0` points to a commit that was made on a separate `release/1.0.0` branch and contains a committed `vendor/` directory. Do not move the tag. Later releases are tagged on `main` and rely on the fallback autoloader in `autoload.php`, so `vendor/` is never committed.
 
 ## Where to find more
 
