@@ -7,11 +7,13 @@ namespace EasyQuicklinks\Tests;
 use EasyQuicklinks\Admin\QuickEditColumn;
 use EasyQuicklinks\Frontend\Redirect;
 use EasyQuicklinks\PostTypes;
+use EasyQuicklinks\RedirectStatus;
 
 class RedirectTest extends \WP_UnitTestCase
 {
     private ?string $redirectUrl = null;
     private ?int $redirectStatus = null;
+    public bool $cacheDisabled = false;
 
     public function set_up(): void
     {
@@ -20,6 +22,7 @@ class RedirectTest extends \WP_UnitTestCase
         register_post_type('book', ['public' => true, 'show_ui' => true]);
         $this->redirectUrl    = null;
         $this->redirectStatus = null;
+        $this->cacheDisabled  = false;
 
         // Abort the request at the redirect instead of calling exit.
         add_filter('wp_redirect', function (string $location, int $status): string {
@@ -34,7 +37,26 @@ class RedirectTest extends \WP_UnitTestCase
     {
         unregister_post_type('book');
         delete_option(PostTypes::OPTION_KEY);
+        delete_option(RedirectStatus::OPTION_KEY);
         parent::tear_down();
+    }
+
+    /**
+     * A Redirect that records whether caching was disabled, because headers
+     * cannot be sent from inside PHPUnit.
+     */
+    private function redirect(): Redirect
+    {
+        $test = $this;
+
+        return new class ($test) extends Redirect {
+            public function __construct(private RedirectTest $test) {}
+
+            protected function disableCaching(): void
+            {
+                $this->test->cacheDisabled = true;
+            }
+        };
     }
 
     private function request(string $path): void
@@ -42,7 +64,7 @@ class RedirectTest extends \WP_UnitTestCase
         $this->go_to(home_url('/' . $path));
 
         try {
-            (new Redirect())->handleRedirect();
+            $this->redirect()->handleRedirect();
         } catch (\RuntimeException $e) {
             $this->assertSame('redirect', $e->getMessage());
         }
@@ -56,14 +78,13 @@ class RedirectTest extends \WP_UnitTestCase
         return $id;
     }
 
-    public function test_known_quick_link_redirects_permanently_to_the_page(): void
+    public function test_known_quick_link_redirects_to_the_page(): void
     {
         $id = $this->page('shortcut');
 
         $this->request('shortcut');
 
         $this->assertSame(get_permalink($id), $this->redirectUrl);
-        $this->assertSame(301, $this->redirectStatus);
     }
 
     public function test_unknown_slug_does_not_redirect(): void
@@ -151,5 +172,44 @@ class RedirectTest extends \WP_UnitTestCase
         $this->request('shortcut');
 
         $this->assertNull($this->redirectUrl);
+    }
+
+    public function test_redirect_is_temporary_by_default(): void
+    {
+        $this->page('shortcut');
+
+        $this->request('shortcut');
+
+        $this->assertSame(302, $this->redirectStatus);
+    }
+
+    public function test_temporary_redirect_is_not_cacheable(): void
+    {
+        $this->page('shortcut');
+
+        $this->request('shortcut');
+
+        $this->assertTrue($this->cacheDisabled);
+    }
+
+    public function test_permanent_redirect_can_be_chosen(): void
+    {
+        update_option(RedirectStatus::OPTION_KEY, 301);
+        $this->page('shortcut');
+
+        $this->request('shortcut');
+
+        $this->assertSame(301, $this->redirectStatus);
+        $this->assertFalse($this->cacheDisabled);
+    }
+
+    public function test_an_unsupported_status_falls_back_to_the_default(): void
+    {
+        update_option(RedirectStatus::OPTION_KEY, 307);
+        $this->page('shortcut');
+
+        $this->request('shortcut');
+
+        $this->assertSame(302, $this->redirectStatus);
     }
 }

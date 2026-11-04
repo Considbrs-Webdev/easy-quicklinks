@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace EasyQuicklinks\Frontend;
 
 use EasyQuicklinks\PostTypes;
+use EasyQuicklinks\RedirectStatus;
 
 class Redirect
 {
@@ -14,6 +15,11 @@ class Redirect
     public function register(): void
     {
         add_action('template_redirect', [$this, 'handleRedirect']);
+    }
+
+    protected function disableCaching(): void
+    {
+        nocache_headers();
     }
 
     public function handleRedirect(): void
@@ -61,7 +67,14 @@ class Redirect
             return;
         }
 
-        wp_redirect($url, 301);
+        $status = RedirectStatus::get();
+
+        // A temporary redirect must not be cached, or a changed target never reaches visitors.
+        if ($status !== 301) {
+            $this->disableCaching();
+        }
+
+        wp_redirect($url, $status);
         exit;
     }
 }

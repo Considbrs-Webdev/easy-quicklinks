@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Easy Quicklinks 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/easy-quicklinks\n"
-"POT-Creation-Date: 2026-11-04T20:13:57+00:00\n"
+"POT-Creation-Date: 2026-11-04T20:29:22+00:00\n"
 "PO-Revision-Date: 2026-05-22 08:53+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -75,7 +75,7 @@ msgstr "Kontrollerar tillgänglighet"
 
 #: src/Admin/QuicklinksListTable.php:19 src/Admin/QuicklinksPage.php:30
 #: src/Admin/QuicklinksPage.php:31 src/Admin/QuicklinksPage.php:65
-#: src/Admin/SettingsPage.php:75
+#: src/Admin/SettingsPage.php:110
 msgid "Quick Links"
 msgstr "Snabblänkar"
 
@@ -112,7 +112,7 @@ msgstr "Ta bort snabblänk"
 msgid "Quick links per page"
 msgstr "Snabblänkar per sida"
 
-#: src/Admin/QuicklinksPage.php:58 src/Admin/SettingsPage.php:101
+#: src/Admin/QuicklinksPage.php:58 src/Admin/SettingsPage.php:136
 msgid "You do not have sufficient permissions to access this page."
 msgstr "Du har inte tillräcklig behörighet för att komma åt den här sidan."
 
@@ -135,11 +135,11 @@ msgstr ""
 "Är du säker på att du vill ta bort den här snabblänken? Själva sidan "
 "påverkas inte."
 
-#: src/Admin/SettingsPage.php:35 src/Admin/SettingsPage.php:122
+#: src/Admin/SettingsPage.php:36 src/Admin/SettingsPage.php:188
 msgid "Post types"
 msgstr "Inläggstyper"
 
-#: src/Admin/SettingsPage.php:37
+#: src/Admin/SettingsPage.php:38
 msgid ""
 "Choose which post types can have a quick link. Quick links already set on a "
 "post type that is switched off are kept, but stop redirecting."
@@ -147,17 +147,51 @@ msgstr ""
 "Välj vilka inläggstyper som kan ha en snabblänk. Snabblänkar som redan är "
 "satta på en avstängd inläggstyp sparas kvar men omdirigerar inte längre."
 
-#: src/Admin/SettingsPage.php:47
+#: src/Admin/SettingsPage.php:55
+msgid "Redirect"
+msgstr "Omdirigering"
+
+#: src/Admin/SettingsPage.php:62 src/Admin/SettingsPage.php:167
+msgid "Redirect type"
+msgstr "Typ av omdirigering"
+
+#: src/Admin/SettingsPage.php:70
 msgid "Enabled for"
 msgstr "Aktiverad för"
 
-#: src/Admin/SettingsPage.php:74
+#: src/Admin/SettingsPage.php:109
 msgid "Quick Links settings"
 msgstr "Inställningar för snabblänkar"
 
-#: src/Admin/SettingsPage.php:92
+#: src/Admin/SettingsPage.php:127
 msgid "Settings"
 msgstr "Inställningar"
+
+#: src/Admin/SettingsPage.php:158
+msgid "302 Temporary (recommended)"
+msgstr "302 Tillfällig (rekommenderas)"
+
+#: src/Admin/SettingsPage.php:159
+msgid ""
+"Browsers do not remember the redirect, so a quick link can be pointed at "
+"another page later. Search engines keep the short address."
+msgstr ""
+"Webbläsare kommer inte ihåg omdirigeringen, så en snabblänk kan senare "
+"peka på en annan sida. Sökmotorer behåller den korta adressen."
+
+#: src/Admin/SettingsPage.php:162
+msgid "301 Permanent"
+msgstr "301 Permanent"
+
+#: src/Admin/SettingsPage.php:163
+msgid ""
+"Browsers cache the redirect indefinitely, so a changed target does not reach "
+"visitors who already used the link. Search engines treat the target page as "
+"the new address."
+msgstr ""
+"Webbläsare cachar omdirigeringen för alltid, så ett ändrat mål når inte "
+"besökare som redan använt länken. Sökmotorer ser målsidan som den nya "
+"adressen."
 
 #: src/Admin/SlugValidator.php:22
 msgid "A top-level page already uses this slug."

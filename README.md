@@ -4,7 +4,7 @@ A WordPress plugin that lets editors assign short, top-level redirect slugs to p
 
 ## How it works
 
-A **quick link** is a short, memorable path (e.g. `/link`) that redirects visitors to an existing page regardless of where that page lives in the page hierarchy. The redirect is a `301 Permanent Redirect`.
+A **quick link** is a short, memorable path (e.g. `/link`) that redirects visitors to an existing page regardless of where that page lives in the page hierarchy. The redirect is a `302 Temporary Redirect` by default (see [Settings](#settings)).
 
 - A new **Quick Link** column appears in the list of every enabled post type.
 - Editors set or clear the slug via the built-in **Quick Edit** panel.
@@ -39,6 +39,7 @@ To remove a quick link, open **Quick Edit** and clear the field, then click **Up
 
 Go to **Settings → Quick Links** (requires the `manage_options` capability) and tick the post types that should support quick links. Pages are enabled by default.
 
+- **Redirect type** is 302 (temporary) by default, so a quick link can be pointed at another page later without browsers holding on to the old target. Choose 301 (permanent) if quick links never change and search engines should treat the target as the new address. The `easy_quicklinks_redirect_status` filter overrides the choice.
 - Switching a post type off keeps its quick links, but they stop redirecting and disappear from the overview. Their slugs stay reserved so they cannot be reused by mistake.
 - Developers can override the selection with the `easy_quicklinks_post_types` filter, which receives and returns a list of post type names.
 - Removing the plugin deletes the setting but leaves the quick link slugs on the posts.

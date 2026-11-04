@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-04T20:13:57+00:00\n"
+"POT-Creation-Date: 2026-11-04T20:29:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: easy-quicklinks\n"
@@ -74,7 +74,7 @@ msgstr ""
 #: src/Admin/QuicklinksPage.php:30
 #: src/Admin/QuicklinksPage.php:31
 #: src/Admin/QuicklinksPage.php:65
-#: src/Admin/SettingsPage.php:75
+#: src/Admin/SettingsPage.php:110
 msgid "Quick Links"
 msgstr ""
 
@@ -112,7 +112,7 @@ msgid "Quick links per page"
 msgstr ""
 
 #: src/Admin/QuicklinksPage.php:58
-#: src/Admin/SettingsPage.php:101
+#: src/Admin/SettingsPage.php:136
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
@@ -131,25 +131,50 @@ msgstr[1] ""
 msgid "Are you sure you want to remove this quick link? The page itself is not affected."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:35
-#: src/Admin/SettingsPage.php:122
+#: src/Admin/SettingsPage.php:36
+#: src/Admin/SettingsPage.php:188
 msgid "Post types"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:37
+#: src/Admin/SettingsPage.php:38
 msgid "Choose which post types can have a quick link. Quick links already set on a post type that is switched off are kept, but stop redirecting."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:47
+#: src/Admin/SettingsPage.php:55
+msgid "Redirect"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:62
+#: src/Admin/SettingsPage.php:167
+msgid "Redirect type"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:70
 msgid "Enabled for"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:74
+#: src/Admin/SettingsPage.php:109
 msgid "Quick Links settings"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:92
+#: src/Admin/SettingsPage.php:127
 msgid "Settings"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:158
+msgid "302 Temporary (recommended)"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:159
+msgid "Browsers do not remember the redirect, so a quick link can be pointed at another page later. Search engines keep the short address."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:162
+msgid "301 Permanent"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:163
+msgid "Browsers cache the redirect indefinitely, so a changed target does not reach visitors who already used the link. Search engines treat the target page as the new address."
 msgstr ""
 
 #: src/Admin/SlugValidator.php:22

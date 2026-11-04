@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace EasyQuicklinks\Admin;
 
 use EasyQuicklinks\PostTypes;
+use EasyQuicklinks\RedirectStatus;
 
 class SettingsPage
 {
@@ -42,6 +43,28 @@ class SettingsPage
             self::PAGE
         );
 
+        register_setting(self::GROUP, RedirectStatus::OPTION_KEY, [
+            'type'              => 'integer',
+            'sanitize_callback' => [$this, 'sanitizeStatus'],
+            'default'           => RedirectStatus::DEFAULT,
+            'show_in_rest'      => false,
+        ]);
+
+        add_settings_section(
+            'easy_quicklinks_redirect',
+            __('Redirect', 'easy-quicklinks'),
+            '__return_null',
+            self::PAGE
+        );
+
+        add_settings_field(
+            RedirectStatus::OPTION_KEY,
+            __('Redirect type', 'easy-quicklinks'),
+            [$this, 'renderStatusField'],
+            self::PAGE,
+            'easy_quicklinks_redirect'
+        );
+
         add_settings_field(
             PostTypes::OPTION_KEY,
             __('Enabled for', 'easy-quicklinks'),
@@ -66,6 +89,18 @@ class SettingsPage
         $submitted = array_map(static fn ($type): string => sanitize_key((string) $type), $value);
 
         return array_values(array_intersect($submitted, array_keys(PostTypes::selectable())));
+    }
+
+    /**
+     * Keep a supported status code, falling back to the default.
+     *
+     * @param mixed $value Submitted value.
+     */
+    public function sanitizeStatus(mixed $value): int
+    {
+        $status = (int) $value;
+
+        return in_array($status, RedirectStatus::ALLOWED, true) ? $status : RedirectStatus::DEFAULT;
     }
 
     public function addMenuPage(): void
@@ -112,6 +147,37 @@ class SettingsPage
             </form>
         </div>
         <?php
+    }
+
+    public function renderStatusField(): void
+    {
+        $current = RedirectStatus::get();
+
+        $options = [
+            302 => [
+                __('302 Temporary (recommended)', 'easy-quicklinks'),
+                __('Browsers do not remember the redirect, so a quick link can be pointed at another page later. Search engines keep the short address.', 'easy-quicklinks'),
+            ],
+            301 => [
+                __('301 Permanent', 'easy-quicklinks'),
+                __('Browsers cache the redirect indefinitely, so a changed target does not reach visitors who already used the link. Search engines treat the target page as the new address.', 'easy-quicklinks'),
+            ],
+        ];
+
+        echo '<fieldset><legend class="screen-reader-text">' . esc_html__('Redirect type', 'easy-quicklinks') . '</legend>';
+
+        foreach ($options as $status => [$label, $description]) {
+            printf(
+                '<label style="display:block;margin:0 0 8px"><input type="radio" name="%s" value="%d" %s /> %s<br><span class="description">%s</span></label>',
+                esc_attr(RedirectStatus::OPTION_KEY),
+                $status,
+                checked($current === $status, true, false),
+                esc_html($label),
+                esc_html($description)
+            );
+        }
+
+        echo '</fieldset>';
     }
 
     public function renderPostTypeField(): void
