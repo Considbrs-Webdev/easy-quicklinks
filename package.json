@@ -2,6 +2,12 @@
     "name": "easy-quicklinks",
     "version": "1.0.0",
     "scripts": {
-        "make-pot": "wp i18n make-pot . languages/easy-quicklinks.pot --domain=easy-quicklinks --exclude=vendor"
+        "make-pot": "wp i18n make-pot . languages/easy-quicklinks.pot --domain=easy-quicklinks --exclude=vendor",
+        "env:start": "wp-env start",
+        "env:stop": "wp-env stop",
+        "test": "wp-env run tests-cli --env-cwd=wp-content/plugins/easy-quicklinks vendor/bin/phpunit"
+    },
+    "devDependencies": {
+        "@wordpress/env": "^12.1.0"
     }
 }
