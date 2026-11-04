@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace EasyQuicklinks\Admin;
 
+use EasyQuicklinks\PostTypes;
+
 class NestedPagesIntegration
 {
     private SlugValidator $validator;
@@ -32,7 +34,7 @@ class NestedPagesIntegration
      */
     public function addQuickLinkField(array $fields, \WP_Post_Type $postType, string $column): array
     {
-        if ($postType->name !== 'page' || $column !== 'left') {
+        if (! PostTypes::isEnabled($postType->name) || $column !== 'left') {
             return $fields;
         }
 
@@ -51,14 +53,14 @@ class NestedPagesIntegration
         // phpcs:ignore WordPress.Security.NonceVerification.Missing
         $postType = isset($_POST['post_type']) ? sanitize_key(wp_unslash($_POST['post_type'])) : '';
 
-        if ($postType !== 'page') {
+        if (! PostTypes::isEnabled($postType)) {
             return;
         }
 
         // phpcs:ignore WordPress.Security.NonceVerification.Missing
         $postId = isset($_POST['post_id']) ? absint($_POST['post_id']) : 0;
 
-        if ($postId < 1 || ! current_user_can('edit_page', $postId)) {
+        if ($postId < 1 || ! current_user_can('edit_post', $postId)) {
             return;
         }
 

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace EasyQuicklinks\Frontend;
 
+use EasyQuicklinks\PostTypes;
+
 class Redirect
 {
     private const META_KEY     = '_easy_quicklinks_slug';
@@ -33,8 +35,15 @@ class Redirect
             return;
         }
 
+        $postTypes = PostTypes::enabled();
+
+        // An empty post_type would make WP_Query fall back to posts.
+        if ($postTypes === []) {
+            return;
+        }
+
         $query = new \WP_Query([
-            'post_type'      => 'page',
+            'post_type'      => $postTypes,
             'post_status'    => 'publish',
             'meta_key'       => self::META_KEY,
             'meta_value'     => $requestPath,

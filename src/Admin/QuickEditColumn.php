@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace EasyQuicklinks\Admin;
 
+use EasyQuicklinks\PostTypes;
+
 class QuickEditColumn
 {
     public const COLUMN_KEY = 'easy_quicklinks_slug';
@@ -11,10 +13,18 @@ class QuickEditColumn
 
     public function register(): void
     {
-        add_filter('manage_pages_columns', [$this, 'addColumn']);
-        add_action('manage_pages_custom_column', [$this, 'renderColumn'], 10, 2);
+        // Post types are registered on init, which runs after the plugin boots.
+        add_action('admin_init', [$this, 'registerColumnHooks']);
         add_action('quick_edit_custom_box', [$this, 'renderQuickEditField'], 10, 2);
         add_action('admin_enqueue_scripts', [$this, 'enqueueAssets']);
+    }
+
+    public function registerColumnHooks(): void
+    {
+        foreach (PostTypes::enabled() as $postType) {
+            add_filter("manage_{$postType}_posts_columns", [$this, 'addColumn']);
+            add_action("manage_{$postType}_posts_custom_column", [$this, 'renderColumn'], 10, 2);
+        }
     }
 
     public function addColumn(array $columns): array
@@ -48,7 +58,7 @@ class QuickEditColumn
 
     public function renderQuickEditField(string $column, string $postType): void
     {
-        if ($column !== self::COLUMN_KEY || $postType !== 'page') {
+        if ($column !== self::COLUMN_KEY || ! PostTypes::isEnabled($postType)) {
             return;
         }
 
@@ -85,7 +95,7 @@ class QuickEditColumn
 
         $screen = get_current_screen();
 
-        if ($screen === null || $screen->post_type !== 'page') {
+        if ($screen === null || ! PostTypes::isEnabled($screen->post_type)) {
             return;
         }
 

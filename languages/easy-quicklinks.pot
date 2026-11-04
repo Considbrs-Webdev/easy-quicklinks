@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-22T06:52:54+00:00\n"
+"POT-Creation-Date: 2026-11-04T20:13:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: easy-quicklinks\n"
@@ -24,81 +24,86 @@ msgstr ""
 msgid "Adds support for top level quick link redirect in the post quick edit."
 msgstr ""
 
-#: src/Admin/Ajax.php:27
+#: src/Admin/Ajax.php:34
 msgid "Unauthorized."
 msgstr ""
 
-#: src/Admin/Ajax.php:49
-#: src/Admin/QuickEditColumn.php:110
+#: src/Admin/Ajax.php:55
+#: src/Admin/QuickEditColumn.php:120
 msgid "Quick link is available."
 msgstr ""
 
-#: src/Admin/NestedPagesIntegration.php:41
-#: src/Admin/NestedPagesIntegration.php:152
-#: src/Admin/NestedPagesIntegration.php:171
-#: src/Admin/QuickEditColumn.php:22
-#: src/Admin/QuickEditColumn.php:60
-#: src/Admin/QuicklinksListTable.php:16
-#: src/Admin/QuicklinksListTable.php:31
+#: src/Admin/NestedPagesIntegration.php:43
+#: src/Admin/NestedPagesIntegration.php:154
+#: src/Admin/NestedPagesIntegration.php:173
+#: src/Admin/QuickEditColumn.php:32
+#: src/Admin/QuickEditColumn.php:70
+#: src/Admin/QuicklinksListTable.php:18
+#: src/Admin/QuicklinksListTable.php:34
 msgid "Quick Link"
 msgstr ""
 
-#: src/Admin/NestedPagesIntegration.php:153
-#: src/Admin/NestedPagesIntegration.php:172
+#: src/Admin/NestedPagesIntegration.php:155
+#: src/Admin/NestedPagesIntegration.php:174
 msgctxt "Indicates a post has a quick link slug set in the quick edit"
 msgid "quick link"
 msgstr ""
 
-#: src/Admin/QuickEditColumn.php:67
+#: src/Admin/QuickEditColumn.php:77
 msgid "e.g. testskolan"
 msgstr ""
 
-#: src/Admin/QuickEditColumn.php:72
+#: src/Admin/QuickEditColumn.php:82
 msgid "Lowercase letters and dashes only. Creates a top-level redirect to this page."
 msgstr ""
 
-#: src/Admin/QuickEditColumn.php:108
-#: src/Admin/SlugValidator.php:16
+#: src/Admin/QuickEditColumn.php:118
+#: src/Admin/SlugValidator.php:18
 msgid "Only lowercase letters (a-z) and dashes (-) are allowed."
 msgstr ""
 
-#: src/Admin/QuickEditColumn.php:109
+#: src/Admin/QuickEditColumn.php:119
 msgid "This quick link is already in use."
 msgstr ""
 
-#: src/Admin/QuickEditColumn.php:111
+#: src/Admin/QuickEditColumn.php:121
 msgid "Checking availability"
 msgstr ""
 
-#: src/Admin/QuicklinksListTable.php:17
+#: src/Admin/QuicklinksListTable.php:19
+#: src/Admin/QuicklinksPage.php:30
 #: src/Admin/QuicklinksPage.php:31
-#: src/Admin/QuicklinksPage.php:32
-#: src/Admin/QuicklinksPage.php:67
+#: src/Admin/QuicklinksPage.php:65
+#: src/Admin/SettingsPage.php:75
 msgid "Quick Links"
 msgstr ""
 
-#: src/Admin/QuicklinksListTable.php:30
-msgid "Page"
+#: src/Admin/QuicklinksListTable.php:32
+msgid "Title"
 msgstr ""
 
-#: src/Admin/QuicklinksListTable.php:45
+#: src/Admin/QuicklinksListTable.php:33
+msgid "Type"
+msgstr ""
+
+#: src/Admin/QuicklinksListTable.php:48
 msgid "Delete"
 msgstr ""
 
-#: src/Admin/QuicklinksListTable.php:56
+#: src/Admin/QuicklinksListTable.php:59
 msgid "No quick links have been set yet."
 msgstr ""
 
-#: src/Admin/QuicklinksListTable.php:139
+#: src/Admin/QuicklinksListTable.php:152
 msgid "(no title)"
 msgstr ""
 
 #. translators: %s: page title
-#: src/Admin/QuicklinksListTable.php:168
-msgid "Delete quick link for ā€œ%sā€"
+#: src/Admin/QuicklinksListTable.php:181
+msgid "Delete quick link for “%s”"
 msgstr ""
 
-#: src/Admin/QuicklinksListTable.php:170
+#: src/Admin/QuicklinksListTable.php:183
 msgid "Delete quick link"
 msgstr ""
 
@@ -107,15 +112,16 @@ msgid "Quick links per page"
 msgstr ""
 
 #: src/Admin/QuicklinksPage.php:58
+#: src/Admin/SettingsPage.php:101
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
-#: src/Admin/QuicklinksPage.php:76
-msgid "Search pages"
+#: src/Admin/QuicklinksPage.php:74
+msgid "Search quick links"
 msgstr ""
 
 #. translators: %d: number of deleted quick links
-#: src/Admin/QuicklinksPage.php:178
+#: src/Admin/QuicklinksPage.php:180
 msgid "%d quick link deleted."
 msgid_plural "%d quick links deleted."
 msgstr[0] ""
@@ -125,18 +131,31 @@ msgstr[1] ""
 msgid "Are you sure you want to remove this quick link? The page itself is not affected."
 msgstr ""
 
-#: src/Admin/QuicklinksPage.php:214
-msgid "Loadingā€¦"
+#: src/Admin/SettingsPage.php:35
+#: src/Admin/SettingsPage.php:122
+msgid "Post types"
 msgstr ""
 
-#: src/Admin/QuicklinksPage.php:215
-msgid "An error occurred. Please refresh the page and try again."
+#: src/Admin/SettingsPage.php:37
+msgid "Choose which post types can have a quick link. Quick links already set on a post type that is switched off are kept, but stop redirecting."
 msgstr ""
 
-#: src/Admin/SlugValidator.php:20
+#: src/Admin/SettingsPage.php:47
+msgid "Enabled for"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:74
+msgid "Quick Links settings"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:92
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/SlugValidator.php:22
 msgid "A top-level page already uses this slug."
 msgstr ""
 
-#: src/Admin/SlugValidator.php:24
+#: src/Admin/SlugValidator.php:26
 msgid "This quick link is already in use by another page."
 msgstr ""

@@ -10,7 +10,6 @@ class QuicklinksPage
     {
         add_action('admin_menu', [$this, 'addMenuPage']);
         add_action('admin_enqueue_scripts', [$this, 'enqueueAssets']);
-        add_action('wp_ajax_easy_quicklinks_list', [$this, 'ajaxList']);
 
         // Allow the per-page screen option to be saved.
         add_filter(
@@ -72,7 +71,7 @@ class QuicklinksPage
                 <input type="hidden" name="page" value="easy-quicklinks" />
                 <?php wp_nonce_field('easy_quicklinks_bulk', 'easy_quicklinks_bulk_nonce'); ?>
 
-                <?php $table->search_box(__('Search pages', 'easy-quicklinks'), 'easy-quicklinks'); ?>
+                <?php $table->search_box(__('Search quick links', 'easy-quicklinks'), 'easy-quicklinks'); ?>
 
                 <div id="easy-quicklinks-table-wrap">
                     <?php $table->display(); ?>
@@ -106,7 +105,7 @@ class QuicklinksPage
                     sanitize_text_field(wp_unslash($_GET['_wpnonce'])),
                     'easy_quicklinks_delete_' . $postId
                 ) &&
-                current_user_can('edit_page', $postId)
+                current_user_can('edit_post', $postId)
             ) {
                 delete_post_meta($postId, QuickEditColumn::META_KEY);
 
@@ -144,7 +143,7 @@ class QuicklinksPage
             $count   = 0;
 
             foreach ($postIds as $id) {
-                if ($id > 0 && current_user_can('edit_page', $id)) {
+                if ($id > 0 && current_user_can('edit_post', $id)) {
                     delete_post_meta($id, QuickEditColumn::META_KEY);
                     $count++;
                 }
@@ -210,18 +209,12 @@ class QuicklinksPage
         );
 
         wp_localize_script('easy-quicklinks-list', 'easyQuicklinksList', [
-            'ajaxUrl' => admin_url('admin-ajax.php'),
-            'nonce'   => wp_create_nonce('easy_quicklinks_list'),
             'i18n'    => [
                 'confirmDelete' => __('Are you sure you want to remove this quick link? The page itself is not affected.', 'easy-quicklinks'),
-                'loading'       => __('Loadingā€¦', 'easy-quicklinks'),
-                'error'         => __('An error occurred. Please refresh the page and try again.', 'easy-quicklinks'),
             ],
         ]);
 
         wp_add_inline_style('wp-admin', '
-            #easy-quicklinks-table-wrap { transition: opacity 0.15s; }
-            #easy-quicklinks-table-wrap.eql-loading { opacity: 0.5; pointer-events: none; }
             .eql-page-url { display: block; color: #646970; font-size: 12px; margin: 2px 0 0; }
             .eql-primary-quick-link { display: none; font-size: 12px; margin: 4px 0 0; }
             .eql-slug { font-size: 12px; display: block; margin-bottom: 2px; }
@@ -230,29 +223,5 @@ class QuicklinksPage
                 .eql-primary-quick-link { display: block; }
             }
         ');
-    }
-
-    // -------------------------------------------------------------------------
-    // AJAX: paginated table refresh
-    // -------------------------------------------------------------------------
-
-    public function ajaxList(): void
-    {
-        check_ajax_referer('easy_quicklinks_list');
-
-        if (! current_user_can('edit_pages')) {
-            wp_die('', '', ['response' => 403]);
-        }
-
-        // $_GET is populated by jQuery $.get() – paged, s, orderby, order are
-        // passed directly as query-string params by the front-end JS.
-        $table = new QuicklinksListTable();
-        $table->prepare_items();
-
-        ob_start();
-        $table->display();
-        $html = (string) ob_get_clean();
-
-        wp_send_json_success(['html' => $html]);
     }
 }

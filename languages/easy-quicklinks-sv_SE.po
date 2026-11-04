@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Easy Quicklinks 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/easy-quicklinks\n"
-"POT-Creation-Date: 2026-05-22T06:52:54+00:00\n"
+"POT-Creation-Date: 2026-11-04T20:13:57+00:00\n"
 "PO-Revision-Date: 2026-05-22 08:53+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -28,78 +28,83 @@ msgstr ""
 "Lägger till stöd för snabblänksomdirigering på toppnivå i snabbredigeringen "
 "av inlägg."
 
-#: src/Admin/Ajax.php:27
+#: src/Admin/Ajax.php:34
 msgid "Unauthorized."
 msgstr "Ej behörig."
 
-#: src/Admin/Ajax.php:49 src/Admin/QuickEditColumn.php:110
+#: src/Admin/Ajax.php:55 src/Admin/QuickEditColumn.php:120
 msgid "Quick link is available."
 msgstr "Snabblänken är tillgänglig."
 
-#: src/Admin/NestedPagesIntegration.php:41
-#: src/Admin/NestedPagesIntegration.php:152
-#: src/Admin/NestedPagesIntegration.php:171 src/Admin/QuickEditColumn.php:22
-#: src/Admin/QuickEditColumn.php:60 src/Admin/QuicklinksListTable.php:16
-#: src/Admin/QuicklinksListTable.php:31
+#: src/Admin/NestedPagesIntegration.php:43
+#: src/Admin/NestedPagesIntegration.php:154
+#: src/Admin/NestedPagesIntegration.php:173 src/Admin/QuickEditColumn.php:32
+#: src/Admin/QuickEditColumn.php:70 src/Admin/QuicklinksListTable.php:18
+#: src/Admin/QuicklinksListTable.php:34
 msgid "Quick Link"
 msgstr "Snabblänk"
 
-#: src/Admin/NestedPagesIntegration.php:153
-#: src/Admin/NestedPagesIntegration.php:172
+#: src/Admin/NestedPagesIntegration.php:155
+#: src/Admin/NestedPagesIntegration.php:174
 msgctxt "Indicates a post has a quick link slug set in the quick edit"
 msgid "quick link"
 msgstr "snabblänk"
 
-#: src/Admin/QuickEditColumn.php:67
+#: src/Admin/QuickEditColumn.php:77
 msgid "e.g. testskolan"
 msgstr "t.ex. testskolan"
 
-#: src/Admin/QuickEditColumn.php:72
+#: src/Admin/QuickEditColumn.php:82
 msgid ""
 "Lowercase letters and dashes only. Creates a top-level redirect to this page."
 msgstr ""
 "Endast gemener och bindestreck. Skapar en omdirigering på toppnivå till "
 "denna sida."
 
-#: src/Admin/QuickEditColumn.php:108 src/Admin/SlugValidator.php:16
+#: src/Admin/QuickEditColumn.php:118 src/Admin/SlugValidator.php:18
 msgid "Only lowercase letters (a-z) and dashes (-) are allowed."
 msgstr "Endast gemener (a-z) och bindestreck (-) är tillåtna."
 
-#: src/Admin/QuickEditColumn.php:109
+#: src/Admin/QuickEditColumn.php:119
 msgid "This quick link is already in use."
 msgstr "Den här snabblänken används redan."
 
-#: src/Admin/QuickEditColumn.php:111
+#: src/Admin/QuickEditColumn.php:121
 msgid "Checking availability"
 msgstr "Kontrollerar tillgänglighet"
 
-#: src/Admin/QuicklinksListTable.php:17 src/Admin/QuicklinksPage.php:31
-#: src/Admin/QuicklinksPage.php:32 src/Admin/QuicklinksPage.php:67
+#: src/Admin/QuicklinksListTable.php:19 src/Admin/QuicklinksPage.php:30
+#: src/Admin/QuicklinksPage.php:31 src/Admin/QuicklinksPage.php:65
+#: src/Admin/SettingsPage.php:75
 msgid "Quick Links"
 msgstr "Snabblänkar"
 
-#: src/Admin/QuicklinksListTable.php:30
-msgid "Page"
-msgstr "Sida"
+#: src/Admin/QuicklinksListTable.php:32
+msgid "Title"
+msgstr "Titel"
 
-#: src/Admin/QuicklinksListTable.php:45
+#: src/Admin/QuicklinksListTable.php:33
+msgid "Type"
+msgstr "Typ"
+
+#: src/Admin/QuicklinksListTable.php:48
 msgid "Delete"
 msgstr "Ta bort"
 
-#: src/Admin/QuicklinksListTable.php:56
+#: src/Admin/QuicklinksListTable.php:59
 msgid "No quick links have been set yet."
 msgstr "Inga snabblänkar har lagts till ännu."
 
-#: src/Admin/QuicklinksListTable.php:139
+#: src/Admin/QuicklinksListTable.php:152
 msgid "(no title)"
 msgstr "(ingen titel)"
 
 #. translators: %s: page title
-#: src/Admin/QuicklinksListTable.php:168
-msgid "Delete quick link for ā€œ%sā€"
+#: src/Admin/QuicklinksListTable.php:181
+msgid "Delete quick link for “%s”"
 msgstr "Ta bort snabblänk för ”%s”"
 
-#: src/Admin/QuicklinksListTable.php:170
+#: src/Admin/QuicklinksListTable.php:183
 msgid "Delete quick link"
 msgstr "Ta bort snabblänk"
 
@@ -107,16 +112,16 @@ msgstr "Ta bort snabblänk"
 msgid "Quick links per page"
 msgstr "Snabblänkar per sida"
 
-#: src/Admin/QuicklinksPage.php:58
+#: src/Admin/QuicklinksPage.php:58 src/Admin/SettingsPage.php:101
 msgid "You do not have sufficient permissions to access this page."
 msgstr "Du har inte tillräcklig behörighet för att komma åt den här sidan."
 
-#: src/Admin/QuicklinksPage.php:76
-msgid "Search pages"
-msgstr "Sök sidor"
+#: src/Admin/QuicklinksPage.php:74
+msgid "Search quick links"
+msgstr "Sök snabblänkar"
 
 #. translators: %d: number of deleted quick links
-#: src/Admin/QuicklinksPage.php:178
+#: src/Admin/QuicklinksPage.php:180
 msgid "%d quick link deleted."
 msgid_plural "%d quick links deleted."
 msgstr[0] "%d snabblänk borttagen."
@@ -130,18 +135,34 @@ msgstr ""
 "Är du säker på att du vill ta bort den här snabblänken? Själva sidan "
 "påverkas inte."
 
-#: src/Admin/QuicklinksPage.php:214
-msgid "Loadingā€¦"
-msgstr "Laddar…"
+#: src/Admin/SettingsPage.php:35 src/Admin/SettingsPage.php:122
+msgid "Post types"
+msgstr "Inläggstyper"
 
-#: src/Admin/QuicklinksPage.php:215
-msgid "An error occurred. Please refresh the page and try again."
-msgstr "Ett fel uppstod. Uppdatera sidan och försök igen."
+#: src/Admin/SettingsPage.php:37
+msgid ""
+"Choose which post types can have a quick link. Quick links already set on a "
+"post type that is switched off are kept, but stop redirecting."
+msgstr ""
+"Välj vilka inläggstyper som kan ha en snabblänk. Snabblänkar som redan är "
+"satta på en avstängd inläggstyp sparas kvar men omdirigerar inte längre."
 
-#: src/Admin/SlugValidator.php:20
+#: src/Admin/SettingsPage.php:47
+msgid "Enabled for"
+msgstr "Aktiverad för"
+
+#: src/Admin/SettingsPage.php:74
+msgid "Quick Links settings"
+msgstr "Inställningar för snabblänkar"
+
+#: src/Admin/SettingsPage.php:92
+msgid "Settings"
+msgstr "Inställningar"
+
+#: src/Admin/SlugValidator.php:22
 msgid "A top-level page already uses this slug."
 msgstr "En sida på toppnivå använder redan detta alias."
 
-#: src/Admin/SlugValidator.php:24
+#: src/Admin/SlugValidator.php:26
 msgid "This quick link is already in use by another page."
 msgstr "Den här snabblänken används redan av en annan sida."

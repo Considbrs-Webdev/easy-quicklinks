@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace EasyQuicklinks\Admin;
 
+use EasyQuicklinks\PostTypes;
+
 class QuickEditSave
 {
     private SlugValidator $validator;
@@ -15,7 +17,7 @@ class QuickEditSave
 
     public function register(): void
     {
-        add_action('save_post_page', [$this, 'save'], 10, 2);
+        add_action('save_post', [$this, 'save'], 10, 2);
     }
 
     public function save(int $postId, \WP_Post $post): void
@@ -25,6 +27,10 @@ class QuickEditSave
         }
 
         if (wp_is_post_revision($postId)) {
+            return;
+        }
+
+        if (! PostTypes::isEnabled($post->post_type)) {
             return;
         }
 
@@ -39,7 +45,7 @@ class QuickEditSave
             return;
         }
 
-        if (! current_user_can('edit_page', $postId)) {
+        if (! current_user_can('edit_post', $postId)) {
             return;
         }
 

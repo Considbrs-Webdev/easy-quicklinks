@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace EasyQuicklinks\Admin;
 
+use EasyQuicklinks\PostTypes;
+
 class SlugValidator
 {
     public function validate(string $slug, int $excludePostId = 0): ?string
@@ -39,7 +41,7 @@ class SlugValidator
     private function quickLinkExists(string $slug, int $excludePostId): bool
     {
         $query = new \WP_Query([
-            'post_type'      => 'page',
+            'post_type'      => PostTypes::all(),
             'post_status'    => 'any',
             'meta_key'       => QuickEditColumn::META_KEY,
             'meta_value'     => $slug,

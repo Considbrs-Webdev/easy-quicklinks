@@ -54,6 +54,7 @@ class Plugin
             (new Admin\Ajax())->register();
             (new Admin\NestedPagesIntegration())->register();
             (new Admin\QuicklinksPage())->register();
+            (new Admin\SettingsPage())->register();
         } else {
             (new Frontend\Redirect())->register();
         }

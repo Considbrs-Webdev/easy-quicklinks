@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace EasyQuicklinks\Admin;
 
+use EasyQuicklinks\PostTypes;
+
 class SlugGuard
 {
     public function register(): void
@@ -46,7 +48,7 @@ class SlugGuard
     private function isQuicklinkSlug(string $slug, int $excludePostId): bool
     {
         $query = new \WP_Query([
-            'post_type'      => 'page',
+            'post_type'      => PostTypes::all(),
             'meta_key'       => QuickEditColumn::META_KEY,
             'meta_value'     => $slug,
             'post__not_in'   => [$excludePostId],

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace EasyQuicklinks\Admin;
 
+use EasyQuicklinks\PostTypes;
+
 if (! class_exists('WP_List_Table')) {
     require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
 }
@@ -27,7 +29,8 @@ class QuicklinksListTable extends \WP_List_Table
     {
         return [
             'cb'         => '<input type="checkbox" />',
-            'page_title' => __('Page', 'easy-quicklinks'),
+            'page_title' => __('Title', 'easy-quicklinks'),
+            'post_type'  => __('Type', 'easy-quicklinks'),
             'quick_link' => __('Quick Link', 'easy-quicklinks'),
         ];
     }
@@ -75,8 +78,18 @@ class QuicklinksListTable extends \WP_List_Table
         $orderby = isset($_GET['orderby']) && $_GET['orderby'] === 'title' ? 'title' : 'title';
         $order   = isset($_GET['order']) && strtolower((string) $_GET['order']) === 'desc' ? 'DESC' : 'ASC';
 
+        $postTypes = PostTypes::enabled();
+
+        // An empty post_type would make WP_Query fall back to posts.
+        if ($postTypes === []) {
+            $this->set_pagination_args(['total_items' => 0, 'per_page' => $perPage]);
+            $this->items = [];
+
+            return;
+        }
+
         $args = [
-            'post_type'      => 'page',
+            'post_type'      => $postTypes,
             'post_status'    => ['publish', 'draft', 'pending', 'private', 'future'],
             'meta_query'     => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
                 [
@@ -165,7 +178,7 @@ class QuicklinksListTable extends \WP_List_Table
                 esc_url($deleteUrl),
                 esc_attr(
                     /* translators: %s: page title */
-                    sprintf(__('Delete quick link for ā€œ%sā€', 'easy-quicklinks'), $title)
+                    sprintf(__('Delete quick link for “%s”', 'easy-quicklinks'), $title)
                 ),
                 __('Delete quick link', 'easy-quicklinks')
             ),
@@ -183,6 +196,16 @@ class QuicklinksListTable extends \WP_List_Table
             esc_html($slug),
             $this->row_actions($rowActions)
         );
+    }
+
+    /**
+     * @param \WP_Post $item
+     */
+    public function column_post_type($item): string
+    {
+        $object = get_post_type_object($item->post_type);
+
+        return esc_html($object !== null ? $object->labels->singular_name : $item->post_type);
     }
 
     /**
