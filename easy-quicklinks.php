@@ -30,6 +30,8 @@ if (file_exists(EASY_QUICKLINKS_DIR . 'vendor/autoload.php')) {
     require_once EASY_QUICKLINKS_DIR . 'vendor/autoload.php';
 }
 
+require_once EASY_QUICKLINKS_DIR . 'autoload.php';
+
 add_action('plugins_loaded', function (): void {
     EasyQuicklinks\Plugin::getInstance()->boot();
 });
