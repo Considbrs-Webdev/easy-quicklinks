@@ -3,7 +3,7 @@
  * Plugin Name:       Easy Quicklinks
  * Plugin URI:
  * Description:       Adds support for top level quick link redirect in the post quick edit.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Author:
  * Author URI:
  * License:           GPL-2.0-or-later
@@ -21,7 +21,7 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-define('EASY_QUICKLINKS_VERSION', '1.0.0');
+define('EASY_QUICKLINKS_VERSION', '1.1.0');
 define('EASY_QUICKLINKS_FILE', __FILE__);
 define('EASY_QUICKLINKS_DIR', plugin_dir_path(__FILE__));
 define('EASY_QUICKLINKS_URL', plugin_dir_url(__FILE__));

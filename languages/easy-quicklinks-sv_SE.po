@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Easy Quicklinks 1.0.0\n"
+"Project-Id-Version: Easy Quicklinks 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/easy-quicklinks\n"
 "POT-Creation-Date: 2026-11-04T20:29:22+00:00\n"
 "PO-Revision-Date: 2026-05-22 08:53+0200\n"
@@ -176,8 +176,8 @@ msgid ""
 "Browsers do not remember the redirect, so a quick link can be pointed at "
 "another page later. Search engines keep the short address."
 msgstr ""
-"Webbläsare kommer inte ihåg omdirigeringen, så en snabblänk kan senare "
-"peka på en annan sida. Sökmotorer behåller den korta adressen."
+"Webbläsare kommer inte ihåg omdirigeringen, så en snabblänk kan senare peka "
+"på en annan sida. Sökmotorer behåller den korta adressen."
 
 #: src/Admin/SettingsPage.php:162
 msgid "301 Permanent"

@@ -1,6 +1,6 @@
 {
     "name": "easy-quicklinks",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "scripts": {
         "make-pot": "wp i18n make-pot . languages/easy-quicklinks.pot --domain=easy-quicklinks --exclude=vendor",
         "env:start": "wp-env start",
